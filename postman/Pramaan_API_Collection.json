@@ -1,0 +1,177 @@
+﻿{
+  "info": {
+    "name": "Pramaan API Collection",
+    "description": "Complete Postman collection for Pramaan document management, OCR, and verification backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login (Citizen / Enterprise / Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alex@example.com\",\n  \"password\": \"citizen123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login/",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login", ""]
+            }
+          }
+        },
+        {
+          "name": "Register Citizen",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Alex\",\n  \"last_name\": \"Johnson\",\n  \"email\": \"alex.new@example.com\",\n  \"phone\": \"+91 9876543210\",\n  \"password\": \"Password123!\",\n  \"use_case\": \"general\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/citizen/register/",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "citizen", "register", ""]
+            }
+          }
+        },
+        {
+          "name": "Register Enterprise",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Corporate\",\n  \"last_name\": \"Admin\",\n  \"email\": \"admin@newcorp.com\",\n  \"organization_name\": \"New Corp Ltd\",\n  \"password\": \"EnterprisePass123!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/enterprise/register/",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "enterprise", "register", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Documents",
+      "item": [
+        {
+          "name": "List Documents",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/documents/",
+              "host": ["{{base_url}}"],
+              "path": ["documents", ""]
+            }
+          }
+        },
+        {
+          "name": "Add Missing Field",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"field_name\": \"Invoice Number\",\n  \"field_value\": \"WMT-2026-00129\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/documents/{{document_id}}/fields/add/",
+              "host": ["{{base_url}}"],
+              "path": ["documents", "{{document_id}}", "fields", "add", ""]
+            }
+          }
+        },
+        {
+          "name": "Compare Documents",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"document_ids\": [\n    \"{{doc_id_1}}\",\n    \"{{doc_id_2}}\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/document-comparisons/",
+              "host": ["{{base_url}}"],
+              "path": ["document-comparisons", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Xeno Assistant",
+      "item": [
+        {
+          "name": "Chat with Xeno",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"How do I upload and verify documents in Pramaan?\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/xeno/chat/",
+              "host": ["{{base_url}}"],
+              "path": ["xeno", "chat", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "System Health Check",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/health/",
+              "host": ["{{base_url}}"],
+              "path": ["health", ""]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
